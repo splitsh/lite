@@ -29,7 +29,7 @@ simpleTest() {
     rm -rf simple
     mkdir simple
     cd simple
-    git init > /dev/null
+    git init --initial-branch=main > /dev/null
 
     switchAsSammy "Sat, 24 Nov 1973 19:01:02 +0200" "Sat, 24 Nov 1973 19:11:22 +0200"
     echo "a" > a
@@ -83,7 +83,7 @@ mergeTest() {
     rm -rf merge
     mkdir -p merge/src
     cd merge
-    git init > /dev/null
+    git init --initial-branch=main > /dev/null
 
     switchAsSammy "Sat, 24 Nov 1973 19:01:01 +0200" "Sat, 24 Nov 1973 19:01:01 +0200"
     echo -e "a\n\nb\n\nc\n\n" > src/foo
@@ -116,7 +116,7 @@ mergeTest() {
     git merge branch2 --no-edit -s ours > /dev/null
 
     GIT_SUBTREE_SPLIT_SHA1_2="a2c4245703f8dac149ab666242a12e1d4b2510d9"
-    GIT_SUBTREE_SPLIT_SHA1_3="ba0dab2c4e99d68d11088f2c556af92851e93b14"
+    GIT_SUBTREE_SPLIT_SHA1_3=`git subtree split --prefix=src/ -q`
     GIT_SPLITSH_SHA1_2=`$LITE_PATH --git="<2.8.0" --prefix=src/ 2>/dev/null`
     GIT_SPLITSH_SHA1_3=`$LITE_PATH --prefix=src/ 2>/dev/null`
 
@@ -159,7 +159,7 @@ filemodeTest() {
     rm -rf filemode
     mkdir filemode
     cd filemode
-    git init > /dev/null
+    git init --initial-branch=main > /dev/null
 
     switchAsSammy "Sat, 24 Nov 1973 19:01:02 +0200" "Sat, 24 Nov 1973 19:11:22 +0200"
     echo "a" > a
